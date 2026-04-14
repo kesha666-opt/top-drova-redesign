@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOP DROVA | Дрова и уголь премиум качества</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wood: '#8B4513',
+                        darkWood: '#3E2723',
+                        amber: '#D97706',
+                        flame: '#F97316',
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .heading { font-family: 'Playfair Display', serif; }
+
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(62, 39, 35, 0.7) 0%, rgba(139, 69, 19, 0.6) 100%),
+                        url('https://images.unsplash.com/photo-1576586337278-3df4a0873e25?auto=format&fit=crop&q=80&w=1200') center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .overlay-dark {
+            background: rgba(30, 20, 15, 0.65);
+            backdrop-filter: blur(4px);
+        }
+
+        .text-overlay {
+            background: rgba(30, 20, 15, 0.7);
+            backdrop-filter: blur(8px);
+            border-left: 4px solid #D97706;
+        }
+
+        .card-wood {
+            background: linear-gradient(135deg, rgba(62, 39, 35, 0.9) 0%, rgba(139, 69, 19, 0.8) 100%);
+            border-top: 3px solid #D97706;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .card-wood:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(217, 119, 6, 0.3);
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #D97706 0%, #F97316 100%);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .btn-premium:hover {
+            box-shadow: 0 0 30px rgba(217, 119, 6, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* Fire animation */
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .fire-glow {
+            animation: flicker 2s ease-in-out infinite;
+        }
+
+        /* Parallax for sections */
+        .parallax-section {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .service-icon {
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .service-icon:hover {
+            transform: scale(1.2) rotate(5deg);
+            color: #F97316;
+        }
+
+        /* Responsive text */
+        @media (max-width: 640px) {
+            .text-overlay {
+                padding: 1.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100">
+
+    <!-- Header / Navigation -->
+    <nav class="fixed w-full z-50 bg-darkWood/95 backdrop-blur-md border-b-2 border-amber-600 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2" data-aos="fade-right" data-aos-duration="800">
+                <div class="text-amber-500 text-3xl font-black">🪵</div>
+                <div>
+                    <p class="font-black text-lg text-amber-400">TOP DROVA</p>
+                    <p class="text-xs text-gray-400">Премиум дрова & уголь</p>
+                </div>
+            </div>
+            <!-- Nav Links -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#products" class="hover:text-amber-400 transition-colors font-medium">Товары</a>
+                <a href="#about" class="hover:text-amber-400 transition-colors font-medium">О нас</a>
+                <a href="#contact" class="hover:text-amber-400 transition-colors font-medium">Контакты</a>
+            </div>
+            <a href="tel:+7" class="bg-amber-600 hover:bg-flame text-white px-6 py-2 rounded-lg font-bold transition-all btn-premium">
+                <i class="fas fa-phone mr-2"></i>Заказать
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Background Image -->
+    <section class="hero-bg pt-32 pb-24 relative min-h-screen flex items-center overflow-hidden">
+        <!-- Overlay -->
+        <div class="absolute inset-0 overlay-dark"></div>
+
+        <!-- Animated background elements -->
+        <div class="absolute top-20 right-10 w-64 h-64 bg-flame opacity-5 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-20 left-10 w-72 h-72 bg-amber-600 opacity-5 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 relative z-10 w-full">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div data-aos="fade-up" data-aos-duration="1000">
+                    <div class="text-overlay p-8 md:p-10 rounded-xl mb-6">
+                        <h1 class="text-4xl md:text-5xl font-black mb-4 heading text-amber-300">
+                            Дрова и Уголь<br><span class="text-flame">Премиум Качества</span>
+                        </h1>
+                        <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                            Натуральные, экологичные материалы для вашего дома и бизнеса. Быстрая доставка, честные цены, гарантия качества.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="btn-premium text-white font-bold py-3 px-8 rounded-lg flex items-center justify-center hover:shadow-2xl">
+                                <i class="fas fa-shopping-cart mr-2"></i>Заказать сейчас
+                            </button>
+                            <button class="border-2 border-amber-500 text-amber-400 font-bold py-3 px-8 rounded-lg hover:bg-amber-500/10 transition-all">
+                                <i class="fas fa-info-circle mr-2"></i>Узнать больше
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Image/Info Card -->
+                <div data-aos="fade-left" data-aos-duration="1000" class="hidden md:block">
+                    <div class="relative">
+                        <div class="bg-gradient-to-b from-amber-600/20 to-transparent p-8 rounded-2xl border-2 border-amber-600/30 backdrop-blur-sm">
+                            <img src="https://images.unsplash.com/photo-1599006990904-4d86618b8b93?auto=format&fit=crop&q=80&w=500"
+                                 alt="Качественные дрова"
+                                 class="w-full rounded-xl shadow-2xl">
+                            <div class="mt-6 space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-check-circle text-flame text-2xl"></i>
+                                    <span class="text-amber-100">100% Натуральный материал</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-fire text-flame text-2xl"></i>
+                                    <span class="text-amber-100">Оптимальная влажность</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <i class="fas fa-truck text-flame text-2xl"></i>
+                                    <span class="text-amber-100">Быстрая доставка</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce" data-aos="fade-up" data-aos-delay="400">
+            <i class="fas fa-chevron-down text-amber-400 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Products Section with Background -->
+    <section id="products" class="py-24 relative" style="background: linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(45, 25, 15, 0.95) 100%),
+                                                          url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=1200') center/cover;">
+        <div class="absolute inset-0 bg-black/60"></div>
+
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-black mb-4 heading">
+                    <span class="text-amber-400">Наши Товары</span>
+                </h2>
+                <div class="h-1 w-24 bg-flame mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Product 1: Дрова -->
+                <div class="card-wood p-8 rounded-xl text-center" data-aos="fade-up" data-aos-delay="0">
+                    <div class="service-icon text-6xl mb-4">🪵</div>
+                    <h3 class="text-2xl font-bold mb-3 text-amber-300">Берёзовые дрова</h3>
+                    <p class="text-gray-300 mb-4">
+                        Сухие березовые дрова высокого качества. Идеальны для камина, печи и бани.
+                    </p>
+                    <div class="text-flame font-bold text-xl mb-4">от 2500 ₽/куб.м</div>
+                    <button class="w-full btn-premium text-white font-bold py-3 rounded-lg">
+                        Подробнее
+                    </button>
+                </div>
+
+                <!-- Product 2: Уголь -->
+                <div class="card-wood p-8 rounded-xl text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon text-6xl mb-4">⚫</div>
+                    <h3 class="text-2xl font-bold mb-3 text-amber-300">Древесный уголь</h3>
+                    <p class="text-gray-300 mb-4">
+                        Чистый древесный уголь для барбекю и костра. Без химии, естественное происхождение.
+                    </p>
+                    <div class="text-flame font-bold text-xl mb-4">от 800 ₽/мешок</div>
+                    <button class="w-full btn-premium text-white font-bold py-3 rounded-lg">
+                        Подробнее
+                    </button>
+                </div>
+
+                <!-- Product 3: Щепа -->
+                <div class="card-wood p-8 rounded-xl text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon text-6xl mb-4">🌲</div>
+                    <h3 class="text-2xl font-bold mb-3 text-amber-300">Топливная щепа</h3>
+                    <p class="text-gray-300 mb-4">
+                        Экологичная щепа для промышленного отопления и теплоснабжения.
+                    </p>
+                    <div class="text-flame font-bold text-xl mb-4">от 1500 ₽/тонна</div>
+                    <button class="w-full btn-premium text-white font-bold py-3 rounded-lg">
+                        Подробнее
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-gradient-to-b from-gray-950 to-darkWood/30">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&q=80&w=600"
+                         alt="О компании"
+                         class="rounded-2xl shadow-2xl border-2 border-amber-600/30">
+                </div>
+                <div data-aos="fade-left">
+                    <h2 class="text-4xl font-black mb-6 heading">
+                        <span class="text-amber-400">Почему выбирают</span><br>TOP DROVA?
+                    </h2>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-check-circle text-flame text-2xl mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Гарантия качества</h3>
+                                <p class="text-gray-400">Все товары проверены и сертифицированы</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-leaf text-flame text-2xl mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">100% Натуральные материалы</h3>
+                                <p class="text-gray-400">Без химических добавок и примесей</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-truck text-flame text-2xl mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Быстрая доставка</h3>
+                                <p class="text-gray-400">Доставляем по всему региону за 1-3 дня</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-handshake text-flame text-2xl mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">Честные цены</h3>
+                                <p class="text-gray-400">Лучшие цены на рынке без скрытых платежей</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-premium text-white font-bold py-3 px-8 rounded-lg">
+                        <i class="fas fa-arrow-right mr-2"></i>Узнать больше
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="py-24 relative overflow-hidden"
+             style="background: linear-gradient(135deg, rgba(62, 39, 35, 0.85) 0%, rgba(139, 69, 19, 0.75) 100%),
+                     url('https://images.unsplash.com/photo-1432525413366-490486db8f16?auto=format&fit=crop&q=80&w=1200') center/cover;">
+        <div class="absolute inset-0 bg-black/50"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-black mb-6 heading text-amber-300" data-aos="fade-up">
+                Готовы заказать?
+            </h2>
+            <p class="text-xl text-gray-200 mb-12 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                Свяжитесь с нами прямо сейчас и получите специальное предложение на оптовый заказ
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto" data-aos="zoom-in" data-aos-delay="200">
+                <a href="tel:+7" class="btn-premium text-white font-bold py-4 px-6 rounded-lg flex items-center justify-center space-x-2 hover:shadow-2xl">
+                    <i class="fas fa-phone text-xl"></i>
+                    <span>Позвонить</span>
+                </a>
+                <button class="border-2 border-amber-400 text-amber-300 font-bold py-4 px-6 rounded-lg hover:bg-amber-400/10 transition-all">
+                    <i class="fas fa-envelope mr-2"></i>Написать письмо
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darkWood border-t-2 border-amber-600 py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <p class="font-black text-lg text-amber-400 mb-2">🪵 TOP DROVA</p>
+                    <p class="text-gray-400 text-sm">Премиум дрова и уголь для вашего комфорта</p>
+                </div>
+                <div class="text-center">
+                    <h4 class="text-amber-400 font-bold mb-4">Навигация</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#products" class="hover:text-amber-400">Товары</a></li>
+                        <li><a href="#about" class="hover:text-amber-400">О нас</a></li>
+                        <li><a href="#contact" class="hover:text-amber-400">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="text-right">
+                    <h4 class="text-amber-400 font-bold mb-4">Свяжитесь с нами</h4>
+                    <p class="text-gray-400 text-sm">📞 Доступны 24/7</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-600 text-sm">
+                <p>© 2024 TOP DROVA. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS and Scripts -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out-cubic',
+            once: true,
+            offset: 100,
+        });
+
+        // Smooth scroll for anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Refresh AOS on scroll
+        window.addEventListener('scroll', () => {
+            AOS.refresh();
+        });
+    </script>
+</body>
+</html>
